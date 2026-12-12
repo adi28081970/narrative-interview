@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ראיון נרטיבי</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="bar"><div><strong>ראיון נרטיבי</strong><span>מעבדת תרגול לפסיכולוגיה חינוכית</span></div><button id="logout" class="quiet" hidden>יציאה</button></div></header>
+<main>
+<p class="notice" id="mode"></p>
+<p class="error" id="status" role="status" hidden></p>
+<section id="login" class="panel login" hidden>
+<div><p class="eyebrow">תרגול מודרך בשלושה מפגשים</p><h1>ראיון נרטיבי</h1>
+<p>פוגשים את נועה, מקשיבים לסיפור שלה ומתרגלים החצנה, איתור נקודות אור וכתיבת מכתב נרטיבי.</p>
+<form id="loginForm"><label for="code">קוד כניסה אישי</label><input id="code" required type="password" autocomplete="off" maxlength="100"><button>כניסה</button></form>
+<p class="muted">סטודנטים נכנסים עם הקוד שקיבלו מהמרצה. המרצה נכנסת עם קוד הניהול.</p></div>
+<img src="/noa.png" alt="דיוקן בדיוני של נועה">
+</section>
+<section id="teacher" hidden><div class="intro"><h1>ניהול קבוצות</h1><p>פתיחת שלבים, הנפקת קודים ומעקב אחר מכסות ותקציב.</p></div>
+<form id="create" class="panel">
+<h2>קבוצה חדשה</h2>
+<div class="fields"><label>שם הקבוצה<input name="name" required maxlength="80" placeholder="למשל תשפ״ז"></label><label>מספר משתתפים<input name="count" type="number" min="1" max="300" value="40" required></label></div>
+<label for="createNames">שמות המשתתפים, שם אחד בכל שורה (אופציונלי)</label>
+<textarea id="createNames" rows="3"></textarea>
+<button>יצירת קבוצה והפקת קודים</button>
+</form>
+<section id="codesPanel" class="panel" hidden><h2>קודי כניסה אישיים</h2><p>מסרו לכל סטודנט רק את הקוד שלו. הקודים החדשים זמינים גם בטבלת המשתתפים של הקבוצה.</p><p id="invite"></p><pre id="codes" dir="auto"></pre><div id="mailDrafts" class="actions"></div><button id="downloadCodes">הורדת רשימת קודים</button></section>
+<div class="actions"><button id="refreshCosts" class="quiet">רענון נתוני שימוש</button></div>
+<div id="groups"></div>
+</section>
+<section id="student" hidden>
+<div class="intro"><p id="groupName" class="eyebrow"></p><h1>השיחות עם נועה</h1><p>שני ראיונות אישיים ומכתב לנועה בסיום. בכל שלב אפשר לפתוח את הפרוטוקול ולבקש רמז.</p></div>
+<nav class="stages" id="stages" aria-label="שלבי התרגול"></nav>
+<div class="workspace">
+<aside class="panel profile"><img src="/noa.png" alt="דיוקן בדיוני של נועה"><h2>נועה</h2><p>בת 27, סטודנטית לפסיכולוגיה חינוכית בפרקטיקום.</p><p class="muted">תרחיש בדיוני לצורכי למידה. אין להזין פרטים מזהים או מידע על מטופלים.</p>
+<details id="protocolBox"><summary>פרוטוקול הראיון</summary><ul id="protocol"></ul></details>
+</aside>
+<article class="panel interview">
+<div class="section-heading"><div><p id="stepLabel" class="eyebrow"></p><h2 id="title"></h2></div><span id="stageState" class="badge"></span></div>
+<p id="sessionDuration" class="muted" hidden></p>
+<p id="gate" class="muted"></p><button id="start" hidden>פתיחת השיחה</button>
+<div id="conversation" hidden>
+<div id="chat" class="chat" role="log" aria-label="תמליל השיחה" tabindex="0"></div>
+<form id="questionForm" hidden><label for="question">מה תרצו לומר לנועה כמראיינ/ת?</label><textarea id="question" maxlength="4000" rows="3" placeholder="כתבו את השאלה, השיקוף או תגובת ההמשך שלכם."></textarea><button>שליחה</button> <button id="dictate" type="button" class="quiet" hidden>הכתבה בעברית</button><p id="dictationStatus" class="muted" role="status" hidden></p></form>
+<div class="actions"><button id="hint" class="quiet" hidden>בקשת רמז</button><button id="finish" class="quiet" hidden>סיום וקבלת משוב</button><button id="transcript" class="quiet">הורדת תמליל</button></div>
+<section id="hintBox" class="output" hidden><h3>רמז מהמדריכה</h3><div id="hintText" class="prose"></div></section>
+<section id="feedbackBox" class="output" hidden><h3>משוב על הראיון</h3><div id="feedback" class="prose"></div><button id="exportFeedback" class="quiet">הורדת משוב</button></section>
+</div>
+<section id="letterBox" class="output letter" hidden>
+<h3>המכתב הנרטיבי לנועה</h3><p>כתבו בשפה שלכם והיעזרו בתמלילים ובפרוטוקול. אפשר לשמור טיוטה, לקבל משוב ולחזור לעריכה.</p>
+<label for="letter">טיוטת המכתב</label><textarea id="letter" rows="10" maxlength="20000"></textarea>
+<div class="actions"><button id="letterFeedback">קבלת משוב על המכתב</button><button id="saveDraft" class="quiet">שמירת טיוטה</button><button id="exportLetter" class="quiet">הורדת המכתב</button></div>
+<div id="versions"></div>
+</section>
+</article>
+</div>
+<div class="privacy"><label><input type="checkbox" id="shareFeedback" class="share-check"> שיתוף משובי הראיון והמכתב עם המרצה</label><p class="muted">אפשר לבטל את השיתוף בכל עת. המרצה יכולה להוריד משוב בזמן שהוא משותף.</p></div>
+<div class="privacy"><p id="privacyText"></p><button id="delete" class="danger">מחיקת תוצרים וסגירת הקוד האישי</button></div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: narrative-interview
+    runtime: python
+    plan: 0.5c-512mb
+    region: frankfurt
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
+    autoDeployTrigger: 'off'
+    disk:
+      name: interview-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NARRATIVE_BIND
+        value: '0.0.0.0'
+      - key: NARRATIVE_DB
+        value: /var/data/interviews.sqlite3
+      - key: NARRATIVE_TEACHER_CODE
+        generateValue: true
+      - key: NARRATIVE_ENABLE_MODEL
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6-luna
